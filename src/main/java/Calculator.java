@@ -6,12 +6,12 @@ public class Calculator {
         return a - b;
     }
     public int div(int a, int b){
-        a / b
+        return a / b;
     }
     public int times(int a, int b){
-        a * b
+        return a * b;
     }
     public int solver(){
-        return add(times(25, 2), 3)
+        return add(times(25, 2), 3);
     }
 }
