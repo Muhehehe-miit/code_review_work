@@ -30,18 +30,22 @@ jobs:
         uses: actions/setup-java@v4
         with:
           java-version: ${{ matrix.java }}
-          distribution: 'adopt'
+          distribution: 'zulu'
 
       - uses: gradle/actions/setup-gradle@v4
 
       - name: Update Gradle Wrapper to support Java 17
         shell: bash
-        run: gradle wrapper --gradle-version 7.6
-
+        run: |
+          sed 's/gradle-7.1-bin.zip/gradle-7.6-bin.zip/' gradle/wrapper/gradle-wrapper.properties > temp.properties
+          mv temp.properties gradle/wrapper/gradle-wrapper.properties
       - name: Make gradlew executable
         if: runner.os != 'Windows'
         run: chmod +x gradlew
 
+      - name: Build and test with Gradle Wrapper
+        shell: bash
+        run: ./gradlew build
       - name: Build and test with Gradle Wrapper
         shell: bash
         run: ./gradlew build
